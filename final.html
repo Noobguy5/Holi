@@ -19,12 +19,12 @@ body{
   align-items:center;
   text-align:center;
   overflow:hidden;
-  opacity:0;
-  animation:fadeIn 1.5s ease forwards;
+  transition:opacity 0.8s ease;
+  opacity:1;
 }
 
-@keyframes fadeIn{
-  to{opacity:1;}
+.fade-out{
+  opacity:0;
 }
 
 .container{
@@ -38,9 +38,13 @@ h1{
   line-height:1.8;
 }
 
-button{
+.buttons{
   margin-top:40px;
-  padding:12px 30px;
+}
+
+button{
+  padding:12px 28px;
+  margin:10px;
   border:1px solid white;
   background:transparent;
   color:white;
@@ -64,8 +68,8 @@ button:hover{
 }
 
 @keyframes float{
-  0%{transform:translateY(0) scale(1);}
-  100%{transform:translateY(-110vh) scale(1.5);}
+  0%{transform:translateY(0);}
+  100%{transform:translateY(-110vh);}
 }
 </style>
 </head>
@@ -80,7 +84,10 @@ button:hover{
     Will you celebrate every Holi with me?
   </h1>
 
-  <button onclick="celebrate()">YES ❤️</button>
+  <div class="buttons">
+    <button onclick="celebrate()">YES ❤️</button>
+    <button onclick="goNext()">NEXT →</button>
+  </div>
 </div>
 
 <script>
@@ -94,8 +101,20 @@ function celebrate(){
     <p style="margin-top:20px; font-size:20px;">
       Thank you for being the color that stayed.
     </p>
+    <br><br>
+    <button onclick="goNext()" 
+    style="padding:12px 28px;border:1px solid white;background:transparent;color:white;cursor:pointer;">
+    See Something Special →
+    </button>
   </div>
   `;
+}
+
+function goNext(){
+  document.body.classList.add("fade-out");
+  setTimeout(()=>{
+    window.location.href="heart.html";
+  },700);
 }
 
 /* Floating hearts */
