@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virtual Holi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:#111;
+  color:white;
+  font-family:'Poppins', sans-serif;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  transition:opacity 1s ease;
+  opacity:1;
+  cursor:pointer;
+}
+
+.fade-out{
+  opacity:0;
+}
+
+h1{
+  font-family:'Playfair Display', serif;
+  font-size:clamp(24px,4vw,38px);
+  line-height:1.6;
+  max-width:750px;
+  padding:20px;
+}
+
+#compliment{
+  margin-top:20px;
+  font-size:20px;
+  opacity:0;
+  transition:opacity 1s ease;
+  min-height:30px;
+}
+
+.next{
+  position:absolute;
+  bottom:40px;
+  opacity:0;
+  transition:2s ease;
+}
+
+.next button{
+  padding:10px 25px;
+  border:1px solid white;
+  background:transparent;
+  color:white;
+  letter-spacing:2px;
+  cursor:pointer;
+}
+
+.splash{
+  position:absolute;
+  border-radius:50%;
+  transform:scale(0);
+  animation:explode 1.3s ease forwards;
+  pointer-events:none;
+}
+
+@keyframes explode{
+  0%{transform:scale(0);opacity:1;}
+  100%{transform:scale(12);opacity:0;}
+}
+
+/* Floating Hearts */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:18px;
+  animation:float 6s linear infinite;
+  opacity:0.6;
+}
+
+@keyframes float{
+  0%{transform:translateY(0) scale(1);}
+  100%{transform:translateY(-110vh) scale(1.5);}
+}
+</style>
+</head>
+
+<body onclick="throwColor(event)">
+
+<h1>
+Throw colors anywhere 💖  
+Let’s make this Holi ours 🎨
+</h1>
+
+<div id="compliment"></div>
+
+<div class="next" id="nextBtn">
+  <button onclick="goNext(event)">NEXT →</button>
+</div>
+
+<script>
+
+const colors=[
+["#ff758c","#ff7eb3"],
+["#ffcc70","#ff8177"],
+["#6a82fb","#fc5c7d"],
+["#43e97b","#38f9d7"],
+["#a18cd1","#fbc2eb"]
+];
+
+const lines=[
+"You are my favorite person ❤️",
+"Your smile feels like home ✨",
+"You make ordinary days beautiful 💗",
+"With you, everything feels lighter 🌸",
+"Every moment with you feels like Holi 🎨"
+];
+
+let count=0;
+
+function throwColor(e){
+
+  if(e.target.tagName==="BUTTON") return;
+
+  const combo=colors[Math.floor(Math.random()*colors.length)];
+
+  const splash=document.createElement("div");
+  splash.className="splash";
+  splash.style.width="90px";
+  splash.style.height="90px";
+  splash.style.left=e.clientX-45+"px";
+  splash.style.top=e.clientY-45+"px";
+  splash.style.background="radial-gradient(circle,"+combo[0]+","+combo[1]+")";
+  document.body.appendChild(splash);
+
+  if(count<lines.length){
+    const text=document.getElementById("compliment");
+    text.innerHTML=lines[count];
+    text.style.opacity=1;
+    count++;
+  }
+
+  if(count===lines.length){
+    document.getElementById("nextBtn").style.opacity=1;
+  }
+}
+
+function goNext(e){
+  e.stopPropagation();
+  document.body.classList.add("fade-out");
+  setTimeout(()=>{ window.location.href="final.html"; },800);
+}
+
+/* Floating hearts */
+setInterval(()=>{
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(14+Math.random()*10)+"px";
+  heart.style.animationDuration=(4+Math.random()*4)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),7000);
+},900);
+
+</script>
+</body>
+</html>

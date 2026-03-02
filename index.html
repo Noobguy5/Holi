@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Color My World</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:black;
+  color:white;
+  font-family:'Poppins', sans-serif;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  transition:background 2s ease, opacity 1s ease;
+  opacity:1;
+  cursor:pointer;
+}
+
+.fade-out{
+  opacity:0;
+}
+
+h1{
+  font-family:'Playfair Display', serif;
+  font-size:clamp(26px,5vw,44px);
+  max-width:750px;
+  line-height:1.6;
+  padding:20px;
+  transition:1s ease;
+}
+
+#instruction{
+  position:absolute;
+  top:20px;
+  font-size:14px;
+  letter-spacing:2px;
+  opacity:0.6;
+}
+
+.next{
+  position:absolute;
+  bottom:40px;
+  opacity:0;
+  transition:2s ease;
+}
+
+.next button{
+  padding:10px 25px;
+  border:1px solid white;
+  background:transparent;
+  color:white;
+  letter-spacing:2px;
+  cursor:pointer;
+}
+
+.splash{
+  position:absolute;
+  border-radius:50%;
+  transform:scale(0);
+  animation:spread 1.2s ease forwards;
+  pointer-events:none;
+}
+
+@keyframes spread{
+  0%{transform:scale(0);opacity:1;}
+  100%{transform:scale(18);opacity:0;}
+}
+
+/* Floating Hearts */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:18px;
+  animation:float 6s linear infinite;
+  opacity:0.6;
+}
+
+@keyframes float{
+  0%{transform:translateY(0) scale(1);}
+  100%{transform:translateY(-110vh) scale(1.5);}
+}
+</style>
+</head>
+
+<body onclick="addColor(event)">
+
+<div id="instruction">Click anywhere to add colors 🎨</div>
+
+<h1 id="text">
+There was a time my world felt ordinary.
+</h1>
+
+<div class="next" id="nextBtn">
+  <button onclick="goNext(event)">NEXT →</button>
+</div>
+
+<script>
+
+const combos=[
+["#ff758c","#ff7eb3"],
+["#ffcc70","#ff8177"],
+["#6a82fb","#fc5c7d"],
+["#43e97b","#38f9d7"],
+["#a18cd1","#fbc2eb"]
+];
+
+let clicks=0;
+
+function addColor(e){
+  if(e.target.tagName==="BUTTON") return;
+
+  const combo=combos[Math.floor(Math.random()*combos.length)];
+
+  const splash=document.createElement("div");
+  splash.className="splash";
+  splash.style.width="100px";
+  splash.style.height="100px";
+  splash.style.left=e.clientX-50+"px";
+  splash.style.top=e.clientY-50+"px";
+  splash.style.background="radial-gradient(circle,"+combo[0]+","+combo[1]+")";
+  document.body.appendChild(splash);
+
+  clicks++;
+
+  if(clicks===3){
+    document.getElementById("text").innerHTML=
+    "Then you walked in… and everything felt different 💗";
+  }
+
+  if(clicks===6){
+    document.body.style.background=
+    "linear-gradient(135deg,"+combo[0]+","+combo[1]+")";
+    document.getElementById("text").innerHTML=
+    "You didn’t just add color… you became it ✨";
+    document.getElementById("nextBtn").style.opacity=1;
+  }
+}
+
+function goNext(e){
+  e.stopPropagation();
+  document.body.classList.add("fade-out");
+  setTimeout(()=>{ window.location.href="game.html"; },800);
+}
+
+/* Floating hearts generator */
+setInterval(()=>{
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(14+Math.random()*10)+"px";
+  heart.style.animationDuration=(4+Math.random()*4)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),7000);
+},800);
+
+</script>
+</body>
+</html>
